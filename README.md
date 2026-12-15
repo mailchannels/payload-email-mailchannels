@@ -67,8 +67,8 @@ import { mailChannelsAdapter } from '@mailchannels/payload-email'
 
 export default buildConfig({
   email: mailChannelsAdapter({
-    apiKey: process.env.MAILCHANNELS_API_KEY || '',
-    defaultFromAddress: 'acme@yourdomain.com',
+    apiKey: process.env.MAILCHANNELS_API_KEY!,
+    defaultFromAddress: 'acme@example.com',
     defaultFromName: 'Acme Corporation'
   })
 })
@@ -98,7 +98,7 @@ Send messages through Payload:
 ```ts
 await payload.sendEmail({
   to: 'recipient@example.com',
-  subject: 'Hello',
+  subject: 'Hello from Payload',
   text: 'This message was sent with MailChannels.'
 })
 ```
