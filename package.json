@@ -1,0 +1,65 @@
+{
+  "name": "@mailchannels/payload-email",
+  "version": "0.1.0",
+  "description": "Payload CMS email adapter for MailChannels",
+  "keywords": [
+    "adapter",
+    "email",
+    "mailchannels",
+    "payload",
+    "payloadcms"
+  ],
+  "homepage": "https://github.com/mailchannels/payload-email-mailchannels",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mailchannels/payload-email-mailchannels.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepack": "node --run build",
+    "playground:dev": "node --run build && cd playground && node --run dev",
+    "test": "vitest run --dir test --reporter=verbose --coverage",
+    "test:types": "tsc --noEmit",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt --check",
+    "format:fix": "oxfmt",
+    "checks": "node --run test && node --run test:types && node --run lint && node --run format",
+    "release": "node --run checks && changelogen --release --push --no-github",
+    "release:github": "changelogen gh release"
+  },
+  "dependencies": {
+    "@mailchannels/sdk": "^1.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "changelogen": "^0.6.2",
+    "nodemailer": "^10.6.7",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "payload": "^3.96.0",
+    "tsdown": "^0.23.10",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "payload": "^3.96.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@12.29.0"
+}

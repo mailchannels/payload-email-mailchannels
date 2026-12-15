@@ -1,0 +1,11 @@
+minimumReleaseAge: 0
+
+packages:
+  - playground
+
+allowBuilds:
+  esbuild: false
+
+permissions:
+  tsdown:
+    skills: false
