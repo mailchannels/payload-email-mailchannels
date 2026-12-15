@@ -15,12 +15,13 @@ const queueResponse = {
   error: null
 } satisfies EmailsQueueResponse;
 
-const createAdapter = (sendMode: "sync" | "async" = "sync") =>
+const createAdapter = (sendMode: "sync" | "async" = "sync", dryRun?: boolean) =>
   mailChannelsAdapter({
     apiKey: "test-api-key",
     defaultFromAddress: "default@example.com",
     defaultFromName: "Default Sender",
-    sendMode
+    sendMode,
+    dryRun
   })({ payload: {} as Payload });
 
 describe("mailChannelsAdapter", () => {
@@ -48,9 +49,21 @@ describe("mailChannelsAdapter", () => {
         subject: "Hello",
         text: "Plain text",
         html: ""
-      })
+      }),
+      undefined
     );
     expect(queue).not.toHaveBeenCalled();
+  });
+
+  it("passes the dry-run option to synchronous sends", async () => {
+    const send = vi.spyOn(Emails.prototype, "send").mockResolvedValue(sendResponse);
+    const adapter = createAdapter("sync", true);
+
+    await expect(
+      adapter.sendEmail({ to: "recipient@example.com", subject: "Preview" })
+    ).resolves.toEqual(sendResponse.data);
+
+    expect(send).toHaveBeenCalledWith(expect.any(Object), true);
   });
 
   it("queues asynchronously and returns the queue data", async () => {
@@ -143,7 +156,8 @@ describe("mailChannelsAdapter", () => {
           domain: "example.com",
           privateKey: expect.stringContaining("BEGIN RSA PRIVATE KEY")
         })
-      })
+      }),
+      undefined
     );
   });
 
@@ -167,7 +181,8 @@ describe("mailChannelsAdapter", () => {
             type: "text/calendar"
           }
         ]
-      })
+      }),
+      undefined
     );
   });
 
@@ -203,7 +218,8 @@ describe("mailChannelsAdapter", () => {
     expect(send).toHaveBeenCalledWith(
       expect.objectContaining({
         envelopeFrom: { email: "bounce@example.com", name: "Bounce" }
-      })
+      }),
+      undefined
     );
   });
 

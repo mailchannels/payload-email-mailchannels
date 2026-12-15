@@ -172,39 +172,39 @@ describe("header and DKIM parsers", () => {
     });
   });
 
-  it("maps DKIM settings to the MailChannels shape", () => {
-    expect(
+  it("maps DKIM settings to the MailChannels shape", async () => {
+    await expect(
       parseDkim({
         domainName: "example.com",
         keySelector: "mail",
         privateKey: "private-key"
       })
-    ).toEqual({
+    ).resolves.toEqual({
       selector: "mail",
       privateKey: "private-key",
       domain: "example.com"
     });
   });
 
-  it("rejects multiple DKIM keys", () => {
-    expect(() => parseDkim({ keys: [] })).toThrow(APIError);
+  it("rejects multiple DKIM keys", async () => {
+    await expect(parseDkim({ keys: [] })).rejects.toThrow(APIError);
   });
 
-  it("omits a private key that has no passphrase", () => {
-    expect(
+  it("omits a private key that has no passphrase", async () => {
+    await expect(
       parseDkim({
         domainName: "example.com",
         keySelector: "mail",
         privateKey: { key: "private-key" }
       })
-    ).toEqual({
+    ).resolves.toEqual({
       selector: "mail",
       privateKey: undefined,
       domain: "example.com"
     });
   });
 
-  it("rejects non-RSA DKIM private keys", () => {
+  it("rejects non-RSA DKIM private keys", async () => {
     const { privateKey } = generateKeyPairSync("ec", {
       namedCurve: "prime256v1",
       privateKeyEncoding: {
@@ -216,29 +216,22 @@ describe("header and DKIM parsers", () => {
       publicKeyEncoding: { format: "pem", type: "spki" }
     });
 
-    expect(() =>
+    await expect(
       parseDkim({
         domainName: "example.com",
         keySelector: "mail",
         privateKey: { key: privateKey, passphrase: "test-passphrase" }
       })
-    ).toThrow(APIError);
+    ).rejects.toThrow(APIError);
   });
 
-  it("rethrows non-format DKIM private key errors", () => {
-    let thrownError: unknown;
-
-    try {
+  it("converts invalid DKIM private key errors into API errors", async () => {
+    await expect(
       parseDkim({
         domainName: "example.com",
         keySelector: "mail",
         privateKey: { key: "not a private key", passphrase: "test-passphrase" }
-      });
-    } catch (error) {
-      thrownError = error;
-    }
-
-    expect(thrownError).toBeInstanceOf(Error);
-    expect(thrownError).not.toBeInstanceOf(APIError);
+      })
+    ).rejects.toMatchObject({ status: 400 });
   });
 });
