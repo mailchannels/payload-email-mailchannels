@@ -62,16 +62,16 @@ Set `MAILCHANNELS_API_KEY` in the server environment and create the adapter in y
 configuration:
 
 ```ts
-import { buildConfig } from 'payload'
-import { mailChannelsAdapter } from '@mailchannels/payload-email'
+import { buildConfig } from "payload";
+import { mailChannelsAdapter } from "@mailchannels/payload-email";
 
 export default buildConfig({
   email: mailChannelsAdapter({
     apiKey: process.env.MAILCHANNELS_API_KEY!,
-    defaultFromAddress: 'acme@example.com',
-    defaultFromName: 'Acme Corporation'
+    defaultFromAddress: "acme@example.com",
+    defaultFromName: "Acme Corporation"
   })
-})
+});
 ```
 
 ### Adapter options
@@ -97,10 +97,10 @@ Send messages through Payload:
 
 ```ts
 await payload.sendEmail({
-  to: 'recipient@example.com',
-  subject: 'Hello from Payload',
-  text: 'This message was sent with MailChannels.'
-})
+  to: "recipient@example.com",
+  subject: "Hello from Payload",
+  text: "This message was sent with MailChannels."
+});
 ```
 
 The configured default sender is used when `from` is omitted. To send immediately instead of using

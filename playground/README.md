@@ -14,18 +14,18 @@ Payload custom endpoint and served through Payload's REST API.
 Send an email by making a server-to-server request:
 
 ```js
-const response = await fetch('http://localhost:3000/api/test-email', {
-  method: 'POST',
+const response = await fetch("http://localhost:3000/api/test-email", {
+  method: "POST",
   headers: {
-    'Authorization': `Bearer <EMAIL_ENDPOINT_TOKEN>`,
-    'Content-Type': 'application/json'
+    Authorization: `Bearer <EMAIL_ENDPOINT_TOKEN>`,
+    "Content-Type": "application/json"
   },
   body: JSON.stringify({
-    to: 'recipient@example.net',
-    subject: 'Hello',
-    text: 'Test message'
+    to: "recipient@example.net",
+    subject: "Hello",
+    text: "Test message"
   })
-})
+});
 ```
 
 Requests are rejected if authentication or MailChannels configuration is missing.
