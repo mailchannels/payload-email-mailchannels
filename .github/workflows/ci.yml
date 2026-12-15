@@ -18,9 +18,25 @@ concurrency:
   cancel-in-progress: ${{ github.event_name != 'push' }}
 
 jobs:
-  checks:
+  lint-and-format:
     # autofix workflow will be triggered instead for PRs
     if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
+        with:
+          runtime: node@lts
+          cache: true
+
+      - name: 🔎 Lint
+        run: node --run lint
+
+      - name: ✒️ Format
+        run: node --run format
+
+  test:
     runs-on: ubuntu-latest
 
     steps:
@@ -35,9 +51,3 @@ jobs:
 
       - name: 🧪 Test types
         run: node --run test:types
-
-      - name: 🔎 Lint
-        run: node --run lint
-
-      - name: ✒️ Format
-        run: node --run format
