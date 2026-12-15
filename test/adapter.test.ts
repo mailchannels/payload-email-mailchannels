@@ -15,14 +15,19 @@ const queueResponse = {
   error: null
 } satisfies EmailsQueueResponse;
 
-const createAdapter = (sendMode: "sync" | "async" = "sync", dryRun?: boolean) =>
-  mailChannelsAdapter({
+const createAdapter = (sendMode: "sync" | "async" = "sync", dryRun?: boolean) => {
+  const adapterArgs = {
     apiKey: "test-api-key",
     defaultFromAddress: "default@example.com",
-    defaultFromName: "Default Sender",
-    sendMode,
-    dryRun
-  })({ payload: {} as Payload });
+    defaultFromName: "Default Sender"
+  };
+  const adapter =
+    sendMode === "sync"
+      ? mailChannelsAdapter({ ...adapterArgs, sendMode, dryRun })
+      : mailChannelsAdapter({ ...adapterArgs, sendMode });
+
+  return adapter({ payload: {} as Payload });
+};
 
 describe("mailChannelsAdapter", () => {
   afterEach(() => {
@@ -64,6 +69,23 @@ describe("mailChannelsAdapter", () => {
     ).resolves.toEqual(sendResponse.data);
 
     expect(send).toHaveBeenCalledWith(expect.any(Object), true);
+  });
+
+  it("rejects dry runs with the default or async send mode", () => {
+    const options = {
+      apiKey: "test-api-key",
+      defaultFromAddress: "default@example.com",
+      defaultFromName: "Default Sender",
+      dryRun: true
+    } as const;
+
+    expect(() => {
+      mailChannelsAdapter(options);
+    }).toThrow("dryRun requires sendMode to be 'sync'");
+
+    expect(() => {
+      mailChannelsAdapter({ ...options, sendMode: "async" });
+    }).toThrow("dryRun requires sendMode to be 'sync'");
   });
 
   it("queues asynchronously and returns the queue data", async () => {

@@ -30,6 +30,10 @@ export const mailChannelsAdapter = <T extends MailChannelsAdapterSendMode = "asy
     ...clientOptions
   } = args;
 
+  if (dryRun && sendMode !== "sync") {
+    throw new TypeError("dryRun requires sendMode to be 'sync'");
+  }
+
   const adapter: MailChannelsEmailAdapter<T> = () => {
     const client = new MailChannelsClient(apiKey, clientOptions);
     const emails = new Emails(client);

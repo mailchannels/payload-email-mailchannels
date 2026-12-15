@@ -82,7 +82,7 @@ export default buildConfig({
 | `defaultFromAddress` | Yes      | Sender email address used when a message does not specify `from`.                            |
 | `defaultFromName`    | Yes      | Sender display name used when a message does not specify `from`.                             |
 | `sendMode`           | No       | Send immediately with `sync`, or queue in the background with `async` (default).             |
-| `dryRun`             | No       | Render and validate without delivery; only applies when `sendMode` is `sync`.                |
+| `dryRun`             | No       | Render and validate without delivery; rejected unless `sendMode` is `sync`.                  |
 | `baseUrl`            | No       | Override the API base URL (default: `https://api.mailchannels.net`).                         |
 | `retry`              | No       | Number of retries for network errors and retryable HTTP responses (default: `false`).        |
 | `retryOnTimeout`     | No       | Allow retries after a request timeout when retries remain (default: `false`).                |
