@@ -1,6 +1,6 @@
 {
   "name": "@mailchannels/payload-email",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Payload CMS email adapter for MailChannels",
   "keywords": [
     "adapter",
