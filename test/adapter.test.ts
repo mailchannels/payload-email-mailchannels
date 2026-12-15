@@ -279,7 +279,7 @@ describe("mailChannelsAdapter", () => {
 
     await expect(rejection).rejects.toBeInstanceOf(APIError);
     await expect(rejection).rejects.toMatchObject({
-      message: "Error sending email: validation_error - Recipient rejected",
+      message: "MailChannels error [validation_error]: Recipient rejected",
       status: 422
     });
 
@@ -302,7 +302,7 @@ describe("mailChannelsAdapter", () => {
     const adapter = createAdapter();
 
     await expect(adapter.sendEmail({ to: "recipient@example.com" })).rejects.toMatchObject({
-      message: "Error sending email: api_error - Service unavailable",
+      message: "MailChannels error [api_error]: Service unavailable",
       status: 500
     });
   });

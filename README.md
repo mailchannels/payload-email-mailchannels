@@ -111,7 +111,8 @@ the default queue, add `sendMode: "sync"` to the adapter options.
 Unsupported message settings, such as a null envelope sender, envelope recipient overrides, multiple
 or non-RSA DKIM keys, unsupported attachment content, or an unsupported iCalendar format, cause the
 adapter to reject with a Payload `APIError`. MailChannels API errors are also surfaced as
-`APIError`s with the response status code, or `500` if the response does not include one.
+`APIError`s with a message formatted as `MailChannels error [<type>]: <message>` and the SDK error's
+`statusCode`, or `500` if no status code is provided.
 
 With the default `async` send mode, a successful response means the email was queued; it does not
 confirm delivery.

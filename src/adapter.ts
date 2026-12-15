@@ -95,7 +95,7 @@ export const mailChannelsAdapter = <T extends MailChannelsAdapterSendMode = "asy
 
         if (sdkResponse.error) {
           throw new APIError(
-            `Error sending email: ${sdkResponse.error.type} - ${sdkResponse.error.message}`,
+            `MailChannels error [${sdkResponse.error.type}]: ${sdkResponse.error.message}`,
             sdkResponse.error.statusCode ?? 500
           );
         }
