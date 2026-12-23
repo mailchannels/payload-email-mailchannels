@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  lint:
+  lint-and-format:
     runs-on: ubuntu-latest
 
     steps:
